@@ -1,3 +1,4 @@
+const API_BASE = 'https://showtime-backend-8fzy.onrender.com';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const GRADS = { movie: '#6a11cb,#2575fc', concert: '#f84464,#ff9a44', theatre: '#11998e,#38ef7d', sports: '#f7971e,#ffd200', comedy: '#fc466b,#3f5efb' };
@@ -12,7 +13,12 @@ let shows = [];
 let seen = new Set();
 const hasIO = typeof io !== 'undefined';
 let polling = !hasIO;
-const socket = hasIO ? io({ auth: { token }, reconnectionAttempts: 2 }) : null;
+const socket = hasIO
+  ? io(API_BASE, {
+      auth: { token },
+      reconnectionAttempts: 2
+    })
+  : null;
 const sock = { emit: (...args) => socket && socket.connected && socket.emit(...args) };
 
 const toast = (msg, ok) => {
@@ -24,7 +30,7 @@ const toast = (msg, ok) => {
 };
 
 const api = async (path, opts = {}) => {
-  const res = await fetch('/api' + path, {
+  const res = await fetch(`${API_BASE}/api${path}`, {
     method: opts.method || 'GET',
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
     body: opts.body ? JSON.stringify(opts.body) : undefined

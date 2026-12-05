@@ -6,7 +6,12 @@ const Message = require('../models/Message');
 const bus = require('../utils/events');
 
 module.exports = (server) => {
-  const io = new Server(server);
+  const io = new Server(server, {
+  cors: {
+    origin: process.env.FRONTEND_URL,
+    methods: ['GET', 'POST']
+  }
+});
 
   io.use(async (socket, next) => {
     const token = socket.handshake.auth && socket.handshake.auth.token;
