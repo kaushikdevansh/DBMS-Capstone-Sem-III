@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShowTime - Book Your Next Experience</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>🎟 Show<span>Time</span></h1>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <section class="filters">
+      <input id="q" placeholder="Search shows, venues, cities">
+      <select id="cat">
+        <option value="">All categories</option>
+        <option value="movie">Movies</option>
+        <option value="concert">Concerts</option>
+        <option value="theatre">Theatre</option>
+        <option value="sports">Sports</option>
+        <option value="comedy">Comedy</option>
+      </select>
+      <button id="go" class="btn">Search</button>
+    </section>
+    <section id="shows" class="grid"></section>
+  </main>
+  <div id="modal" class="overlay hidden"></div>
+  <div id="toasts"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

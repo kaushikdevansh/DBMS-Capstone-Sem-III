@@ -1,0 +1,50 @@
+:root{--bg:#0f1117;--card:#181b25;--line:#262a38;--text:#eceef4;--muted:#8b90a3;--brand:#f84464;--ok:#2ecc71;--warn:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:22px}h1 span{color:var(--brand)}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:24px}
+.filters{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+input,select,textarea{background:var(--card);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:8px;font:inherit}
+.filters input{flex:1;min-width:200px}
+.btn{background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.small{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+.poster{height:130px;display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.card .body{padding:14px}
+.card h3{margin:0 0 6px;font-size:17px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.badge{padding:3px 8px;border-radius:20px;font-size:12px;background:#ffffff14}
+.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}.badge.bad{color:var(--brand)}
+.overlay{position:fixed;inset:0;background:#000b;display:flex;justify-content:center;align-items:flex-start;padding:30px 14px;overflow:auto;z-index:20}
+.hidden{display:none}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;width:100%;max-width:880px;padding:22px;position:relative}
+.modal.narrow{max-width:420px}
+.close{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.screen{text-align:center;color:var(--muted);font-size:12px;border-top:3px solid var(--brand);border-radius:50% 50% 0 0/12px 12px 0 0;padding-top:6px;margin:6px 0 14px}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.seat{padding:6px 0;border-radius:6px;border:1px solid var(--ok);background:transparent;color:var(--ok);font-size:12px;cursor:pointer}
+.seat.booked{border-color:var(--line);color:var(--muted);background:#ffffff0a;cursor:not-allowed}
+.seat.picked{background:var(--brand);border-color:var(--brand);color:#fff}
+.chat{display:flex;flex-direction:column;height:360px;border:1px solid var(--line);border-radius:10px}
+.msgs{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.msg{background:#ffffff0d;padding:6px 10px;border-radius:8px;font-size:14px;word-break:break-word}
+.msg b{color:var(--brand);font-size:12px;display:block}
+.chat form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.chat input{flex:1}
+form.stack{display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:50}
+.toast{background:#222736;border-left:4px solid var(--brand);padding:12px 16px;border-radius:8px;max-width:320px;box-shadow:0 6px 20px #0008}
+.toast.ok{border-color:var(--ok)}
+
